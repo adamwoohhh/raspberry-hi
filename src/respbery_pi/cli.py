@@ -1,8 +1,16 @@
-"""Command-line interface for RespberyPi."""
+from gpiozero import LED, Button
+from signal import pause
 
 
 def main() -> None:
-    print("Hello from RespberyPi!")
+    led = LED(17)
+    button = Button(2)
+
+    button.when_pressed = led.on
+    button.when_released = led.off
+
+    pause()
+    
 
 
 if __name__ == "__main__":
